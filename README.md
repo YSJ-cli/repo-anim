@@ -6,12 +6,12 @@ Three.js paper-card animation with hand-drawn artwork, content-driven sticker mo
 
 - Original 15-card animation: approximately 35 seconds at 60 fps.
 - Paper bending, layered stickers, camera moves, depth of field, the 28–29 second folding wave and motion blur are implemented.
-- Three alternate card themes: `ui`, `motion`, `design`. Each has **three illustrated demo cards** and a 15-entry copy plan. Slots 3–14 currently retain the original cards; these are not complete alternate 15-card films.
+- Three alternate card themes: `ui`, `motion`, `design`. Each has **five illustrated demo cards** and a 15-entry copy plan. Slots 5–14 currently retain the original cards; these are not complete alternate 15-card films.
 - Three alternate environments: `night`, `studio`, `cafe`. The default is `shoji`.
 - Review videos, contact sheets and the complete copy plans are in [`out/demo/`](out/demo/).
 - No theme or environment has been selected by the user yet. This checkpoint does not imply approval.
 
-See [`CHECKPOINT.md`](CHECKPOINT.md) for the saved state, limitations and restart instructions.
+See [`CHECKPOINT.md`](CHECKPOINT.md) for the committed baseline. The latest original-card polish and broad-stroke correction are recorded in [`CHECKPOINT-2026-12-03-polish.md`](CHECKPOINT-2026-12-03-polish.md); the three five-card theme demo films and their checks are recorded in [`CHECKPOINT-2026-12-03-themes.md`](CHECKPOINT-2026-12-03-themes.md).
 
 ## Requirements
 
@@ -57,6 +57,20 @@ Full-resolution original lineup, without audio:
 node render.mjs out/video_only.mp4 1440 1800
 ```
 
+If a local preview is already running on port 5178, reuse it instead of starting a second server:
+
+```powershell
+$env:PORT='5178'; $env:REUSE_SERVER='1'; node render.mjs out/video_preview_export.mp4 1440 1800
+```
+
+`REUSE_SERVER=1` leaves that server running after the export. These environment variables persist in the PowerShell terminal; clear both before returning to renderer-managed exports (including after stopping the preview):
+
+```powershell
+Remove-Item Env:REUSE_SERVER, Env:PORT -ErrorAction SilentlyContinue
+```
+
+Without `REUSE_SERVER`, the renderer starts and closes its own server as before, using port 5182 unless `PORT` is set.
+
 Render a demo theme and room:
 
 ```powershell
@@ -85,4 +99,4 @@ The reference footage is not redistributed. The soundtrack is synthesized by `au
 
 ## Checks
 
-There is currently no automated test suite: the default npm test command is a placeholder and fails by design. The demos were rendered and visually reviewed before this checkpoint. Syntax checks and demo-file validation are recorded in `CHECKPOINT.md`; they do not replace a full render after future changes.
+There is currently no automated test suite: the default npm test command is a placeholder and fails by design. Baseline syntax checks and demo-file validation are recorded in `CHECKPOINT.md`; the latest original-card syntax, timeline, preview and export checks are recorded in `CHECKPOINT-2026-12-03-polish.md`, and the three five-card theme demo checks in `CHECKPOINT-2026-12-03-themes.md`. Each record states what was actually checked; it does not certify future changes.

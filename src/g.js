@@ -30,6 +30,10 @@ function grainTiles() {
   return GR;
 }
 
+// Broad marker-like ink at the final card scale. Cap added width so already-heavy
+// handles and wires keep their proportions instead of ballooning with a multiplier.
+const inkWidth = (lw = 6) => Math.max(7.5, lw + Math.min(6, lw * 0.65));
+
 export class G {
   constructor(canvas, mode = 'color', seed = 1) {
     this.c = canvas; this.ctx = canvas.getContext('2d'); this.w = canvas.width; this.h = canvas.height;
@@ -61,12 +65,12 @@ export class G {
     const ctx = this.ctx; const closed = o.closed !== false; const jit = o.jit ?? 1.2;
     if (this.sketch) {
       if (o.sketch === false) return;
-      ctx.save(); ctx.strokeStyle = PENCIL; ctx.globalAlpha = 0.9; ctx.lineWidth = Math.max(2.2, (o.lw ?? 6) * 0.5);
+      ctx.save(); ctx.strokeStyle = PENCIL; ctx.globalAlpha = 0.9; ctx.lineWidth = inkWidth(o.lw) * 0.85;
       this.path(pts, closed, jit * 1.6); ctx.stroke(); ctx.restore(); return;
     }
     ctx.save();
     if (o.fill && closed) { ctx.fillStyle = o.fill; this.path(pts, true, jit); ctx.fill(); if (o.grain !== false) this.grain(pts, o.grainK ?? 1); }
-    if (o.ink !== null) { ctx.strokeStyle = o.ink || INK; ctx.lineWidth = o.lw ?? 6; this.path(pts, closed, jit); ctx.stroke(); }
+    if (o.ink !== null) { ctx.strokeStyle = o.ink || INK; ctx.lineWidth = inkWidth(o.lw); this.path(pts, closed, jit); ctx.stroke(); }
     ctx.restore();
   }
   line(pts, o = {}) { this.shape(pts, { ...o, closed: false }); }
@@ -85,9 +89,9 @@ export class G {
     ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot);
     if (o.spacing) ctx.letterSpacing = `${o.spacing}px`;
     if (this.sketch) {
-      if (o.sketch !== false) { ctx.strokeStyle = PENCIL; ctx.lineWidth = Math.max(1.2, (o.size || 40) / 30); ctx.globalAlpha = 0.85; ctx.strokeText(str, 0, 0); }
+      if (o.sketch !== false) { ctx.strokeStyle = PENCIL; ctx.lineWidth = Math.max(2.4, (o.size || 40) / 20); ctx.globalAlpha = 0.85; ctx.strokeText(str, 0, 0); }
     } else {
-      if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = o.slw || 6; ctx.strokeText(str, 0, 0); }
+      if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = inkWidth(o.slw); ctx.strokeText(str, 0, 0); }
       ctx.fillStyle = o.color || INK; ctx.fillText(str, 0, 0);
     }
     ctx.restore();
@@ -138,7 +142,7 @@ export function bandPts(cx, cy, r1, r2, a0, a1, n = 30) {
 // draw several overlapping blobs as one outlined silhouette (clouds, bushes)
 export function blobs(g, list, o) {
   for (const [x, y, rx, ry] of list) g.ell(x, y, rx, ry, { ...o });
-  if (!g.sketch) for (const [x, y, rx, ry] of list) g.ell(x, y, rx - (o.lw ?? 6) * 0.45, ry - (o.lw ?? 6) * 0.45, { fill: o.fill, ink: null, grain: o.grain });
+  if (!g.sketch) for (const [x, y, rx, ry] of list) g.ell(x, y, rx - inkWidth(o.lw) * 0.45, ry - inkWidth(o.lw) * 0.45, { fill: o.fill, ink: null, grain: o.grain });
 }
 
 // White sticker border with a faint cut edge around everything drawn on `src`.

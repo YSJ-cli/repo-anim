@@ -2,7 +2,7 @@ import { INK, arcPts, ellPts, rectPts, starPts, heartPts } from '../g.js';
 
 // Shared bits for the theme cards (same drawing language as art1-5: frame units, 1000 wide, y down).
 
-// original cards that fill the slots a theme has not drawn yet (slot order 3..14)
+// Original fallback sequence from slot 3 onward. Five-card demos use FILL.slice(2) for slots 5..14.
 export const FILL = ['unslop', 'threejs', 'excalidraw', 'lottie', 'blender', 'mgstyles', 'papercraft', 'comfyui', 'rembg', 'esrgan', 'opendesign', 'hallmark'];
 
 // cartoon face: eyes with a highlight, pink cheeks, smile (or an 'o' mouth)

@@ -12,7 +12,8 @@ const FPS = 60, TOTAL = 2102;
 const first = Number(process.argv[5] || 0), last = Math.min(TOTAL - 1, Number(process.argv[6] ?? TOTAL - 1));
 fs.mkdirSync(path.dirname(out), { recursive: true });
 
-const server = await startServer(Number(process.env.PORT || 5182));
+// Reuse the app's preview server for exports without consuming a second server slot.
+const server = process.env.REUSE_SERVER === '1' ? null : await startServer(Number(process.env.PORT || 5182));
 const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new',
   args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--no-sandbox'], protocolTimeout: 600000 });
 const page = await browser.newPage();
@@ -38,5 +39,5 @@ for (let i = first; i <= last; i++) {
 }
 ff.stdin.end();
 await done;
-await browser.close(); server.close();
+await browser.close(); server?.close();
 console.log('wrote', out);

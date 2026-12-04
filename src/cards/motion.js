@@ -1,5 +1,5 @@
 import { INK, rectPts, ellPts, starPts, rotPts } from '../g.js';
-import { ease, on, hop, squash, jolt } from '../mo.js';
+import { ease, on, hop, squash } from '../mo.js';
 import { FILL, face, pointer, typeRuns, icon, quad } from './kit.js';
 
 // Theme "motion": web animation and interaction libraries.
@@ -14,7 +14,8 @@ export const gsap = {
   w: 0.62, h: 0.42,
   draw(g, w, h, a = 0) {
     g.rect(8, 8, w - 16, h - 16, 44, { fill: '#232b3b', lw: 7, grainK: 0.4 });
-    for (let i = 0; i < 40; i += 2) g.line([PATH[i], PATH[i + 1]], { lw: 7, ink: '#88ce02', jit: 0.3 });
+    // Two-segment dashes, three-segment gaps: round marker caps must not close the gaps.
+    for (let i = 0; i < 39; i += 5) g.line(PATH.slice(i, Math.min(i + 3, PATH.length)), { lw: 7, ink: '#88ce02', jit: 0.3 });
     for (const [x, y] of [S0, E0]) g.shape(ellPts(x, y, 50, 50, 30), { fill: null, ink: '#4b5563', lw: 5 });
     for (const [x, y, r] of [[320, 120, 14], [640, 470, 11], [560, 110, 9]]) g.shape(starPts(x, y, r, r * 0.4, 4), { fill: '#f7d23a', ink: null });
     // ease graph
@@ -36,11 +37,11 @@ export const gsap = {
     code: { z: 0.018, pivot: [330, 114], motion: (a) => { const k = on(a); return { r: 0.03 * Math.sin(a * 2.3) * k, y: -5 * Math.sin(a * 3.1) * k }; } },
   },
   front: { w: 0.6, h: 0.075, dz: 0.07, anim: 20,
-    draw(g, w, h, a = 0) {   // a timeline of three tweens with the playhead sweeping across
+    draw(g, w, h, a = 0) {   // one timeline sweep, complete before the 2.6s redraw freeze
       g.rect(6, 6, w - 12, h - 12, (h - 12) / 2, { fill: '#1e2430', lw: 6 });
       for (const [x, l, c, s] of [[100, 240, '#88ce02', 'x'], [300, 220, '#5cc8ff', 'rotate'], [480, 230, '#ff9ad0', 'scale']]) {
         g.rect(x, h / 2 - 24, l, 48, 14, { fill: c, ink: null }); g.text(s, x + 18, h / 2 + 1, { size: 28, font: 'mono', weight: 700, color: '#10141c', align: 'left' }); }
-      const p = ((a * 0.42) % 1), px = 100 + 610 * p;
+      const p = ease((a - 0.15) / 2.15), px = 100 + 610 * p;
       g.rect(px - 4, h / 2 - 40, 8, 80, 4, { fill: '#ffffff', ink: null }); g.shape([[px - 14, 12], [px + 14, 12], [px, 28]], { fill: '#ffffff', ink: null });
       g.text(`tl ${p.toFixed(2)}`, 860, h / 2 + 2, { size: 36, font: 'mono', weight: 700, color: '#88ce02' });
     } },
@@ -83,7 +84,7 @@ export const motion = {
       return { vis: false }; } },
     swipe: { z: 0.018, pivot: [755, 610], delay: 0.1, motion: (a) => { const u = a % 2.6, k = on(a, 0.4);
       const f = u < 0.45 ? ease(u / 0.45) : u < 0.7 ? 1 : Math.exp(-(u - 0.7) * 5) * Math.cos((u - 0.7) * 9);
-      return { x: 110 * f * k, r: 0.3 * f * k }; } },
+      return { x: 40 * f * k, r: 0.075 * f * k }; } },
     btn: { z: 0.02, pivot: [755, 742], delay: 0.2, motion: (a) => ({ s: 1 + 0.07 * (0.5 + 0.5 * Math.sin(a * 3.4)) * on(a) }) },
   },
   front: { w: 0.5, h: 0.07, dz: 0.06, anim: 20,
@@ -106,7 +107,8 @@ export const animejs = {
     const R = (a - 0.15) * 520;
     for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) {
       const x = 140 + c * 90, y = 476 + r * 74, d = Math.hypot(x - 500, y - 587), k = a > 0.15 ? Math.exp(-(((d - R) / 60) ** 2)) : 0;
-      g.ell(x, y - 18 * k, 15 + 12 * k, 15 + 12 * k, { fill: k > 0.35 ? LC[(r + c) % 5] : '#8a78a0', ink: INK, lw: 3.5, grain: false }); }
+      // These small bulbs are colour accents; a second heavy ring would swallow their centres.
+      g.ell(x, y - 18 * k, 18 + 10 * k, 18 + 10 * k, { fill: k > 0.35 ? LC[(r + c) % 5] : '#8a78a0', ink: null, grain: false }); }
     LET.forEach((ch, i) => { g.sec('l' + i); g.text(ch, 160 + i * 170, 262, { size: 160, font: 'title', weight: 400, color: LC[i], stroke: INK, slw: 14 }); });
     g.sec('chip');
     g.rect(355, 34, 290, 74, 37, { fill: '#ff5d73', lw: 5 }); g.text('stagger(90)', 500, 72, { size: 34, font: 'mono', weight: 800, color: '#2b0a12' });
@@ -123,6 +125,163 @@ export const animejs = {
       for (let i = 0; i < 8; i++) { const e = ease((a - 0.2 - i * 0.09) / 0.6), x = 90 + i * 82, y = h / 2 - 16 * Math.sin(Math.PI * e);
         g.shape(rotPts(rectPts(x - 26, y - 26, 52, 52, 10), x, y, e * Math.PI / 2), { fill: LC[i % 5], lw: 4, grain: false }); }
       g.text('rotate: 90', 850, h / 2 + 2, { size: 36, font: 'mono', weight: 700, color: '#ffe066' });
+    } },
+};
+
+// React Spring: a spring-supported cut-paper bird, not another dragged UI square.
+// A single tug is released with zero initial velocity, then the physical damping settles.
+const BIRD_FOOT = [405, 420], SPRING_FOOT = [405, 672];
+const BIRD_COIL = [[405, 420], [405, 442], [350, 462], [460, 498], [350, 534], [460, 570], [350, 606], [405, 644], [405, 672]];
+const birdTug = (a) => {
+  const t = Math.max(0, a);
+  if (t <= 0.24 || t >= 2.4) return 0;
+  if (t < 0.7) return 90 * ease((t - 0.24) / 0.46);
+  const u = t - 0.7;
+  return 90 * Math.exp(-4.4 * u) * (Math.cos(13.2 * u) + Math.sin(13.2 * u) / 3) * (1 - ease((t - 2) / 0.4));
+};
+
+export const reactspring = {
+  title: 'React Spring', color: '#237f80', sub: ['spring-physics', 'animation for React'], repo: 'pmndrs/react-spring',
+  w: 0.56, h: 0.48, artSpeed: 3,
+  draw(g, w, h, a = 0) {
+    g.rect(20, 32, w - 40, h - 64, 46, { fill: '#e9e2f4', lw: 7 });
+    g.text('a little physics', 500, 104, { size: 44, font: 'serif', italic: true, weight: 400, color: '#574267' });
+    // The spring is planted on a solid toy pedestal; the paper mass sits on its free end.
+    g.rect(115, 690, 650, 90, 24, { fill: '#60507f', lw: 7 });
+    g.rect(170, 775, 112, 25, 10, { fill: '#f2d457', lw: 5 });
+    g.rect(598, 775, 112, 25, 10, { fill: '#f2d457', lw: 5 });
+    g.rect(338, 663, 134, 31, 10, { fill: '#60cfc4', lw: 5 });
+    g.text('pull, release, settle', 440, 737, { size: 33, weight: 800, color: '#ffffff' });
+    // Sparse registration marks are long, open strokes, not tiny dotted construction lines.
+    g.line([[205, 429], [244, 429]], { lw: 5, ink: '#9b8cb5' });
+    g.line([[575, 429], [614, 429]], { lw: 5, ink: '#9b8cb5' });
+    g.sec('spring');
+    g.line(BIRD_COIL, { lw: 9, ink: '#3e3454', jit: 0.5 });
+    g.sec('paperBird');
+    g.shape([[250, 320], [220, 245], [355, 292], [435, 240], [515, 255], [540, 295], [595, 315], [540, 338], [520, 400], [410, 420], [300, 390]], { fill: '#60cfc4', lw: 7 });
+    g.shape([[355, 292], [345, 368], [449, 331]], { fill: '#f2d457', lw: 5 });
+    g.flat([[541, 300], [580, 315], [540, 328]], '#ff9a76');
+    g.ell(498, 296, 9, 10, { fill: INK, ink: null, grain: false, sketch: false });
+    g.ell(501, 293, 3, 3, { fill: '#ffffff', ink: null, grain: false, sketch: false });
+    g.line([[484, 337], [498, 347], [513, 336]], { lw: 5 });
+    g.sec('pullTab');
+    // The cord starts at the same pivot as the mass, so its swinging tag stays attached.
+    g.line([[405, 420], [622, 465], [622, 506]], { lw: 5, ink: '#7d5074' });
+    g.shape([[565, 506], [605, 484], [643, 484], [683, 506], [683, 581], [565, 581]], { fill: '#f3a5bd', lw: 6 });
+    g.ell(623, 506, 8, 8, { fill: '#7d5074', ink: null, grain: false, sketch: false });
+    g.text('pull', 624, 548, { size: 34, weight: 800 });
+    g.sec();
+  },
+  parts: {
+    spring: { z: 0.014, pivot: SPRING_FOOT, motion: (a) => ({ sy: (252 - birdTug(a)) / 252 }) },
+    paperBird: { z: 0.027, pivot: BIRD_FOOT, delay: 0.06, motion: (a) => {
+      const d = birdTug(a), k = d / 90;
+      return { y: d, sx: 1 + 0.025 * k, sy: 1 - 0.04 * k };
+    } },
+    pullTab: { z: 0.032, pivot: BIRD_FOOT, delay: 0.12, motion: (a) => {
+      const u = Math.max(0, a - 0.7), d = birdTug(a);
+      return { y: d, r: a >= 2.4 ? 0 : 0.055 * Math.exp(-4.6 * u) * Math.sin(13.2 * u) * on(a, 0.7, 0.1) * (1 - ease((a - 2) / 0.4)) };
+    } },
+  },
+  front: { w: 0.56, h: 0.09, dz: 0.07, anim: 20,
+    draw(g, w, h, a = 0) {
+      const d = birdTug(a), end = 330 - d * 0.9, y = h / 2 + 12;
+      g.rect(6, 6, w - 12, h - 12, 30, { fill: '#352c49', lw: 6, grainK: 0.5 });
+      g.text('tension', 72, 36, { size: 30, color: '#f2d457', align: 'left' });
+      g.text('friction', 552, 36, { size: 30, color: '#60cfc4', align: 'left' });
+      g.line([[65, y], ...Array.from({ length: 8 }, (_, i) => [87 + (end - 114) * i / 7, y + (i % 2 ? 14 : -14)]), [end, y]], { lw: 5, ink: '#f2d457', jit: 0.3 });
+      g.ell(end, y, 23, 23, { fill: '#60cfc4', lw: 5 });
+      // A paper strip is slowed between brake pads, driven by the very same tug.
+      g.rect(565 + d * 0.5, y - 11, 280, 22, 7, { fill: '#f3a5bd', ink: null });
+      g.rect(670, y - 35, 72, 19, 7, { fill: '#60cfc4', lw: 5 });
+      g.rect(670, y + 16, 72, 19, 7, { fill: '#60cfc4', lw: 5 });
+      g.shape([[851 + d * 0.5, y - 19], [879 + d * 0.5, y], [851 + d * 0.5, y + 19]], { fill: '#f3a5bd', ink: null });
+    } },
+};
+
+// Lenis: the long paper page is really clipped inside a browser. Its thumb and
+// roller ticks share the page's eased travel; all illustration redraws settle by 2.4s.
+const scrollProgress = (a) => ease((Math.max(0, a) - 0.24) / 2.12);
+const scrollPressure = (a) => { const p = Math.min(1, Math.max(0, (a - 0.24) / 2.12)); return 4 * p * (1 - p); };
+const RIBBON_TRAVEL = 1420 - 492, THUMB_TRAVEL = 312;
+const RIBBON_VIEW = rectPts(125, 192, 530, 492, 9);
+const WHEEL_VIEW = rectPts(849, 358, 34, 72, 12);
+
+export const lenis = {
+  title: 'Lenis', color: '#c05d48', sub: ['smooth scrolling', 'that still feels native'], repo: 'darkroomengineering/lenis',
+  w: 0.62, h: 0.51, artSpeed: 3,
+  draw(g, w, h, a = 0) {
+    g.rect(16, 24, w - 32, h - 48, 44, { fill: '#e2eaf1', lw: 7 });
+    g.rect(80, 55, 660, 686, 38, { fill: '#405264', lw: 7 });
+    g.rect(99, 76, 622, 84, 23, { fill: '#b8ccdc', lw: 5 });
+    for (const [x, c] of [[130, '#f28c77'], [170, '#f2d457'], [210, '#85c9bb']]) g.ell(x, 116, 10, 10, { fill: c, ink: null, grain: false, sketch: false });
+    g.rect(255, 91, 435, 50, 18, { fill: '#e9f0f3', ink: null });
+    g.text('lenis / scroll', 470, 117, { size: 28, font: 'mono', color: '#405264' });
+    g.rect(110, 178, 600, 520, 20, { fill: '#b8ccdc', lw: 5 });
+    g.rect(677, 196, 18, 482, 9, { fill: '#243547', ink: null, grain: false });
+    // A broad, readable mouse silhouette; the rolling ribs are their own clipped sticker part.
+    g.rect(800, 316, 134, 202, 61, { fill: '#fff7e8', lw: 7 });
+    g.line([[867, 320], [867, 348]], { lw: 5 });
+    g.line([[806, 410], [844, 410]], { lw: 5 });
+    g.line([[890, 410], [929, 410]], { lw: 5 });
+    g.line([[866, 556], [866, 620]], { lw: 7, ink: '#c05d48' });
+    g.shape([[842, 603], [866, 630], [890, 603]], { fill: '#f28c77', lw: 5 });
+    g.text('one long page', 410, 766, { size: 32, weight: 800, color: '#405264' });
+    g.sec('ribbon');
+    g.clip(RIBBON_VIEW, () => {
+      const y = 192 - RIBBON_TRAVEL * scrollProgress(a);
+      g.rect(126, y, 528, 1420, 7, { fill: '#fff7e8', lw: 5 });
+      g.text('Take the', 168, y + 63, { size: 53, font: 'title', weight: 400, align: 'left' });
+      g.text('long way.', 168, y + 131, { size: 53, font: 'title', weight: 400, align: 'left' });
+      g.rect(160, y + 190, 458, 242, 22, { fill: '#85c9bb', lw: 5 });
+      g.ell(531, y + 249, 35, 35, { fill: '#f2d457', ink: null });
+      g.shape([[171, y + 413], [284, y + 291], [374, y + 370], [470, y + 306], [607, y + 413]], { fill: '#5e869c', lw: 5 });
+      g.line([[231, y + 397], [289, y + 340], [321, y + 364]], { lw: 6, ink: '#d8eaf0' });
+      g.text('One continuous page', 166, y + 482, { size: 32, weight: 800, align: 'left' });
+      g.rect(167, y + 521, 424, 16, 8, { fill: '#b8ccdc', ink: null });
+      g.rect(167, y + 556, 346, 16, 8, { fill: '#b8ccdc', ink: null });
+      g.rect(160, y + 625, 458, 239, 22, { fill: '#f4b4a1', lw: 5 });
+      g.text('Soft turns.', 389, y + 679, { size: 42, font: 'title', weight: 400 });
+      // A paper road inside the page, not an easing/data plot.
+      g.line([[216, y + 807], [300, y + 807], [364, y + 747], [441, y + 747], [551, y + 802]], { lw: 20, ink: '#fff7e8', jit: 0.6 });
+      g.text('Still in control.', 166, y + 960, { size: 35, font: 'title', weight: 400, align: 'left' });
+      g.rect(160, y + 1003, 458, 219, 22, { fill: '#a5bcd5', lw: 5 });
+      g.ell(389, y + 1112, 65, 65, { fill: '#f2d457', lw: 5 });
+      icon(g, 'check', 389, y + 1112, 0.75, '#405264', 7);
+      g.rect(167, y + 1270, 424, 16, 8, { fill: '#b8ccdc', ink: null });
+      g.rect(167, y + 1305, 304, 16, 8, { fill: '#b8ccdc', ink: null });
+      g.text('Same page. Less jolt.', 390, y + 1370, { size: 28, color: '#405264', weight: 800 });
+    });
+    g.sec('scrollbar');
+    g.rect(673, 198, 26, 166, 13, { fill: '#f28c77', lw: 5 });
+    g.sec('wheel');
+    g.rect(845, 354, 42, 80, 18, { fill: '#405264', lw: 5 });
+    g.clip(WHEEL_VIEW, () => {
+      const travel = 216 * scrollProgress(a);
+      for (let i = -10; i < 5; i++) g.rect(852, 356 + i * 24 + travel, 28, 8, 4, { fill: '#f28c77', ink: null, grain: false, sketch: false });
+    });
+    g.sec();
+  },
+  parts: {
+    ribbon: { z: 0.012, pivot: [390, 438], anim: 20, motion: () => ({}) },
+    scrollbar: { z: 0.023, pivot: [686, 281], motion: (a) => ({ y: THUMB_TRAVEL * scrollProgress(a) }) },
+    wheel: { z: 0.029, pivot: [866, 394], anim: 20, motion: (a) => ({ sy: 1 - 0.045 * scrollPressure(a) }) },
+  },
+  front: { w: 0.6, h: 0.09, dz: 0.07, anim: 20,
+    draw(g, w, h, a = 0) {
+      g.rect(6, 6, w - 12, h - 12, 30, { fill: '#283b4b', lw: 6, grainK: 0.5 });
+      g.rect(52, 23, 296, 104, 17, { fill: '#b8ccdc', lw: 5 });
+      g.clip(rectPts(66, 34, 268, 82, 9), () => {
+        const y = 34 - 148 * scrollProgress(a);
+        g.rect(66, y, 268, 230, 0, { fill: '#fff7e8', ink: null });
+        for (let i = 0; i < 4; i++) {
+          g.rect(82, y + 13 + i * 56, 233, 39, 8, { fill: ['#85c9bb', '#f4b4a1', '#a5bcd5', '#f2d457'][i], ink: null });
+          g.rect(98, y + 26 + i * 56, 130, 12, 6, { fill: '#fff7e8', ink: null });
+        }
+      });
+      g.line([[389, h / 2], [468, h / 2]], { lw: 7, ink: '#85c9bb' });
+      g.line([[447, h / 2 - 20], [469, h / 2], [447, h / 2 + 20]], { lw: 7, ink: '#85c9bb' });
+      g.text('smooth scroll', 717, h / 2 + 1, { size: 41, weight: 800, color: '#fff7e8' });
     } },
 };
 
@@ -144,5 +303,5 @@ const PLAN = [
   ['mo.js', 'bursts and shapes', 'for motion graphics', 'mojs/mojs'],
 ].map(([title, s1, s2, repo]) => ({ title, sub: [s1, s2], repo }));
 
-export const CARDS_MOTION = { gsap, motion, animejs };
-export const THEME_MOTION = { label: 'Web motion & interaction', ids: ['gsap', 'motion', 'animejs', ...FILL], plan: PLAN };
+export const CARDS_MOTION = { gsap, motion, animejs, reactspring, lenis };
+export const THEME_MOTION = { label: 'Web motion & interaction', ids: ['gsap', 'motion', 'animejs', 'reactspring', 'lenis', ...FILL.slice(2)], plan: PLAN };

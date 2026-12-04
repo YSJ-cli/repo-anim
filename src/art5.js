@@ -19,9 +19,31 @@ export const esrgan = {
       g.rect(395, 480, 110, 80, 10, { fill: '#f6d6a0', lw: 5 });
       g.ell(450, 400, 140, 150, { fill: '#f6d6a0', lw: 7 });
       g.shape([[300, 360], [320, 250], [450, 220], [580, 250], [600, 360], [560, 300], [450, 290], [340, 300]], { fill: '#2b2f7a', lw: 6 });
-      for (const ex of [395, 505]) { g.ell(ex, 400, 30, 22, { fill: '#fff', lw: 4, grain: false }); g.ell(ex + 3, 402, 13, 15, { fill: '#5a6fd0', lw: 3, grain: false }); }
-      g.line(arcPts(450, 450, 50, 30, 0.4, Math.PI - 0.4, 12), { lw: 6, ink: '#b0383a' });
-      g.ell(370, 450, 24, 14, { fill: '#f59a8a', ink: null }); g.ell(530, 450, 24, 14, { fill: '#f59a8a', ink: null });
+      g.line([[365, 264], [371, 278], [378, 291]], { lw: 3, ink: '#5962a5' });
+      g.line([[405, 246], [409, 267], [411, 287]], { lw: 3, ink: '#5962a5' });
+      g.line([[485, 246], [481, 267], [479, 287]], { lw: 3, ink: '#5962a5' });
+      g.line([[535, 264], [529, 278], [522, 291]], { lw: 3, ink: '#5962a5' });
+      for (const ex of [395, 505]) {
+        g.ell(ex, 400, 30, 22, { fill: '#fff', lw: 4, grain: false });
+        g.ell(ex + 3, 402, 13, 15, { fill: '#5a6fd0', lw: 3, grain: false });
+        g.ell(ex + 3, 402, 6, 8, { fill: INK, ink: null, grain: false, sketch: false });
+        g.ell(ex - 2, 397, 4, 5, { fill: '#fff', ink: null, grain: false, sketch: false });
+      }
+      // Brows and upper lids give the small face a clearer expression.
+      g.line(arcPts(395, 371, 25, 10, Math.PI * 1.08, Math.PI * 1.92, 12), { lw: 6, ink: '#4b3150' });
+      g.line(arcPts(505, 371, 25, 10, Math.PI * 1.08, Math.PI * 1.92, 12), { lw: 6, ink: '#4b3150' });
+      for (const ex of [395, 505]) {
+        g.line(arcPts(ex, 400, 31, 24, Math.PI, Math.PI * 2, 14), { lw: 4, ink: '#49323d' });
+      }
+      g.line([[369, 391], [362, 385]], { lw: 3, ink: '#49323d' });
+      g.line([[378, 382], [374, 374]], { lw: 3, ink: '#49323d' });
+      g.line([[531, 391], [538, 385]], { lw: 3, ink: '#49323d' });
+      g.line([[522, 382], [526, 374]], { lw: 3, ink: '#49323d' });
+      // A restrained nose mark and a small open smile with visible teeth.
+      g.line([[448, 418], [451, 429], [458, 430]], { lw: 3, ink: '#d39b72' });
+      g.shape([[420, 462], [435, 468], [450, 470], [465, 468], [480, 462], [476, 478], [464, 487], [450, 490], [436, 487], [424, 478]], { fill: '#b8474a', lw: 4, grain: false });
+      g.shape([[431, 468], [450, 471], [469, 468], [465, 476], [450, 478], [435, 476]], { fill: '#fff7e8', ink: null, grain: false, sketch: false });
+      g.ell(370, 450, 24, 14, { fill: '#f59a8a', ink: null, grain: false }); g.ell(530, 450, 24, 14, { fill: '#f59a8a', ink: null, grain: false });
       g.ell(302, 440, 16, 16, { fill: '#f7d23a', lw: 4 }); g.ell(598, 440, 16, 16, { fill: '#f7d23a', lw: 4 });
     };
     // before/after slider: sharp (upscaled) left of the handle, blurry original right of it; the handle sweeps (redraw)
@@ -39,7 +61,8 @@ export const esrgan = {
     const lx = 860, ly = 120, px = 10 * Math.sin(a * 2.2 - 0.5);
     g.line([[905, 175], [960, 250]], { lw: 30, ink: INK }); g.line([[905, 175], [960, 250]], { lw: 18, ink: '#a8693c' });
     g.ell(lx, ly, 100, 100, { fill: '#fbfaf6', lw: 8, grain: false });
-    g.ell(lx, ly, 62, 40, { fill: '#fff', lw: 5, grain: false }); g.ell(lx + px, ly, 32, 32, { fill: '#5a6fd0', lw: 4 }); g.ell(lx + px, ly, 14, 14, { fill: INK, ink: null });
+    g.ell(lx, ly, 62, 40, { fill: '#fff', lw: 5, grain: false }); g.ell(lx + px, ly, 32, 32, { fill: '#5a6fd0', lw: 4, grain: false }); g.ell(lx + px, ly, 14, 14, { fill: INK, ink: null, grain: false });
+    g.ell(lx + px - 5, ly - 5, 5, 6, { fill: '#fff', ink: null, grain: false, sketch: false });
     g.sec();
   },
   parts: {

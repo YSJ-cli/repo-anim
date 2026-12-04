@@ -55,9 +55,12 @@ export function update(t) {
   S.pen.visible = false;
   S.pages.forEach((pg, i) => {
     const ph = phases(i, t), tp = toolPhases(i, t);
-    // animated cards: step their artwork at L.anim fps from the moment they stand up, frozen after A_MAX s
+    // Animated cards: step at L.anim fps on their artwork clock, frozen after A_MAX artwork seconds.
     const layers = [pg.M.L, ...(pg.F ? [pg.F.L] : []), ...pg.parts.map((p) => p.L)];
-    const ak = (L) => (L.anim ? Math.floor(Math.min(A_MAX, Math.max(0, t - POP[i])) * L.anim) : 0);
+    // Per-card artwork pacing lets a compact demo finish its drawing within the existing camera hold.
+    // The paper pop, tool timing and camera keep their original clock.
+    const artSpeed = pg.card.artSpeed ?? 1;
+    const ak = (L) => (L.anim ? Math.floor(Math.min(A_MAX, Math.max(0, t - POP[i]) * artSpeed) * L.anim) : 0);
     const done = ph.pop > 0 || ph.color >= 1;
     const key = done ? 'done' + layers.map(ak).join('|') : ph.draw <= 0 ? 'blank' : `${ph.draw.toFixed(3)}|${ph.color.toFixed(3)}`;
     if (!done) for (const L of layers) if (L.anim && L.aKey !== 0) { L.redraw(0); L.aKey = 0; }
@@ -79,7 +82,7 @@ export function update(t) {
     // their own motion (frame units, y down; r = clockwise radians about the part pivot)
     const aPop = t - POP[i];
     for (const p of pg.parts) {
-      const m = p.pd.motion ? p.pd.motion(Math.max(0, aPop)) : {};
+      const m = p.pd.motion ? p.pd.motion(Math.max(0, aPop) * artSpeed) : {};
       let e0 = Math.min(1, Math.max(0, (aPop - p.delay) / 0.3)), kick = 0;
       // parade wave: layers sink into the card as it folds down, then spring out again (flying a little further)
       if (wv.sink > 0) { if (wv.rise < 0) e0 = Math.min(e0, 1 - wv.sink); else { e0 = Math.min(1, Math.max(0, (wv.rise - 0.6 * p.delay) / 0.3)); kick = 0.045 * Math.sin(Math.PI * e0); } }
@@ -135,8 +138,10 @@ window.grab = (t, type = 'image/png', qual) => {
 window.APP = { DURATION, FPS, W, H, POP, theme: THEME_ID, room: ROOM_ID, cards: S.pages.map((p) => p.card.title) }; window.absPose = absPose;
 if (!CAPTURE) {
   const ui = document.getElementById('ui');
-  ui.innerHTML = `<input id="scrub" type="range" min="0" max="${DURATION}" step="0.01" value="0"> <span id="tl">0.00</span> <button id="play">pause</button>`;
-  let playing = !q.has('t'), t0 = performance.now() / 1000 - Number(q.get('t') || 0), cur = Number(q.get('t') || 0);
+  const requestedTime = Number(q.get('t') || 0);
+  const initialTime = Number.isFinite(requestedTime) ? Math.min(DURATION, Math.max(0, requestedTime)) : 0;
+  let playing = !q.has('t'), t0 = performance.now() / 1000 - initialTime, cur = initialTime;
+  ui.innerHTML = `<input id="scrub" type="range" min="0" max="${DURATION}" step="0.01" value="${cur}"> <span id="tl">${cur.toFixed(2)}</span> <button id="play">${playing ? 'pause' : 'play'}</button>`;
   const scrub = document.getElementById('scrub');
   scrub.oninput = () => { cur = Number(scrub.value); t0 = performance.now() / 1000 - cur; };
   document.getElementById('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? 'pause' : 'play'; t0 = performance.now() / 1000 - cur; };

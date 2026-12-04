@@ -71,7 +71,8 @@ const ST = [
   pose(6, -22, 40, 1.89, 1),
   pose(7, 28, 25, 1.66, -2, [0.04, 0.16, 0.04]),
   pose(8, 50, 41, 1.76, 0),
-  pose(9, 50, 12, 1.8, -2, [-0.05, 0.14, 0.06]),
+  // Papercraft: a wider, less oblique hold keeps the sky panel and pull tab readable (17.3 s reference).
+  pose(9, 25, 12, 2.1, 1, [-0.15, 0.21, 0.02]),
   pose(10, 18, 40, 1.89, 0),
   pose(11, 2, 36, 1.85, 0),
   pose(12, -22, 45, 1.75, 1, [0.12, 0.08, 0.12]),

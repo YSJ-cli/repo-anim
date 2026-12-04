@@ -10,17 +10,34 @@ export const papercraft = {
     g.sec('cloud'); blobs(g, [[300, 140, 60, 34], [350, 120, 50, 40], [395, 145, 50, 30]], { fill: '#fff', lw: 5, grain: false });
     g.sec('plane'); g.shape([[440, 150], [560, 120], [600, 105], [585, 125], [520, 150], [470, 165]], { fill: '#fff', lw: 5, grain: false });
     g.sec('sun');
-    for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; g.line([[850 + Math.cos(an) * 82, 150 + Math.sin(an) * 82], [850 + Math.cos(an) * 125, 150 + Math.sin(an) * 125]], { ink: '#e8a91c', lw: 8 }); }
-    g.ell(850, 150, 70, 70, { fill: '#f7d23a', lw: 6 });
+    // One cut-paper sunburst, kept inside the old ray envelope.
+    g.shape(starPts(850, 150, 122, 82, 12), { fill: '#edb83c', ink: '#fff9e9', lw: 5, grain: false, jit: 0.25 });
+    g.ell(850, 150, 70, 70, { fill: '#ffe16a', lw: 6, grain: false });
+    g.shape(arcPts(850, 150, 66, 66, -Math.PI / 2, Math.PI / 2, 18), { fill: '#edbb35', ink: null, grain: false, jit: 0.2, sketch: false });
+    g.line([[850, 86], [850, 214]], { ink: '#d2a12d', lw: 3, jit: 0.2 });
     g.sec();
     g.shape([[300, 560], [470, 300], [640, 560]], { fill: '#6f60c8', lw: 6 });
+    g.shape([[434, 363], [470, 307], [506, 363], [488, 354], [475, 373], [455, 354]], { fill: '#fff9eb', ink: null, grain: false, jit: 0.25 });
+    g.shape([[470, 307], [506, 363], [488, 354], [475, 373]], { fill: '#d8e6f4', ink: null, grain: false, jit: 0.2, sketch: false });
+    g.line([[470, 310], [475, 368]], { ink: '#aebed9', lw: 2.5, jit: 0.15 });
     g.shape([[480, 560], [610, 330], [760, 560]], { fill: '#4e74d0', lw: 6 });
+    g.shape([[591, 371], [610, 337], [631, 371], [621, 363], [613, 379], [602, 363]], { fill: '#fff9eb', ink: null, grain: false, jit: 0.25 });
+    g.shape([[610, 337], [631, 371], [621, 363], [613, 379]], { fill: '#d0e7f2', ink: null, grain: false, jit: 0.2, sketch: false });
+    g.line([[610, 340], [612, 373]], { ink: '#a4bfd3', lw: 2.5, jit: 0.15 });
     g.sec('trees');
     for (const [x, s] of [[150, 1], [270, 0.85]]) { g.rect(x - 14, 520, 28, 70, 3, { fill: '#8b5a35', lw: 4 });
       for (let k = 0; k < 3; k++) g.shape([[x - 95 * s + k * 12, 540 - k * 95 * s], [x, 360 - k * 95 * s - 40], [x + 95 * s - k * 12, 540 - k * 95 * s]], { fill: '#3fae4a', lw: 6 }); }
     g.sec('house');
     g.rect(560, 400, 330, 250, 4, { fill: '#e7b47a', lw: 7 });
     g.shape([[530, 410], [720, 270], [920, 410]], { fill: '#e2363a', lw: 7 });
+    // An inset side plane and crease leave the existing roof outline intact.
+    g.shape([[721, 276], [908, 406], [804, 406]], { fill: '#b82c3a', ink: null, grain: false, jit: 0.25, sketch: false });
+    g.line([[720, 276], [804, 405]], { ink: '#842b35', lw: 4, jit: 0.2 });
+    g.line([[719, 288], [792, 401]], { ink: '#ff8e74', lw: 2.5, jit: 0.15 });
+    g.ell(696, 361, 19, 19, { fill: '#ffe9c3', lw: 4, grain: false, jit: 0.3 });
+    g.ell(696, 361, 12, 12, { fill: '#83bfd8', ink: null, grain: false, jit: 0.2, sketch: false });
+    g.line([[696, 349], [696, 373]], { ink: '#a5593f', lw: 3, jit: 0.1 });
+    g.line([[684, 361], [708, 361]], { ink: '#a5593f', lw: 3, jit: 0.1 });
     g.rect(810, 270, 46, 90, 3, { fill: '#a05a3a', lw: 5 });
     g.rect(680, 520, 80, 130, 4, { fill: '#8b5a35', lw: 5 });
     g.rect(590, 440, 70, 60, 3, { fill: '#ffd93b', lw: 5 }); g.rect(790, 440, 70, 60, 3, { fill: '#ffd93b', lw: 5 });
@@ -57,7 +74,7 @@ export const comfyui = {
     g.rect(20, 20, 960, 640, 24, { fill: '#1d2550', lw: 7 });
     if (!g.sketch) for (let i = 0; i < 40; i++) g.flat(ellPts(40 + (i * 233) % 920, 40 + (i * 137) % 600, 2.5, 2.5, 6), 'rgba(255,255,255,0.35)');
     // data flows along the dashed wires (redraw); the nodes are separate stickers
-    const wire = (pts, col) => { if (g.sketch) return g.line(pts, { lw: 4 }); g.ctx.save(); g.ctx.setLineDash([14, 12]); g.ctx.lineDashOffset = -a * 90; g.line(pts, { ink: col, lw: 9, jit: 0 }); g.ctx.restore(); };
+    const wire = (pts, col) => { if (g.sketch) return g.line(pts, { lw: 4 }); g.ctx.save(); g.ctx.setLineDash([14, 18]); g.ctx.lineDashOffset = -a * 90; g.line(pts, { ink: col, lw: 9, jit: 0 }); g.ctx.restore(); };
     wire([[280, 200], [330, 220], [330, 380], [370, 420]], '#f7d23a');
     wire([[280, 130], [420, 70], [560, 90], [690, 210]], '#62cbc4');
     wire([[600, 430], [640, 400], [680, 380]], '#62cbc4');

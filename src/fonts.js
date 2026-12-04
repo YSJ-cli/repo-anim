@@ -1,5 +1,5 @@
 // Load the four font families from node_modules/@fontsource before any canvas drawing.
-const F = '/node_modules/@fontsource';
+const F = new URL('../node_modules/@fontsource', import.meta.url).href;
 const LIST = [
   ['Rammetto One', `${F}/rammetto-one/files/rammetto-one-latin-400-normal.woff2`, '400'],
   ['Outfit', `${F}/outfit/files/outfit-latin-400-normal.woff2`, '400'],

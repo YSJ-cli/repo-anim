@@ -59,6 +59,13 @@
 - `out/` 下的影片、抽帧和检查脚本仍受 Git 忽略，只保留在本地；旧成片、旧 demo 和 `*.js.before` 未覆盖或删除。
 - 未跟踪的 `push_checkpoint.py` 未被读取或执行，也未纳入提交。
 
+## 线上演示
+
+- 公开演示站：`https://cl0ud-99.github.io/repo-anim-demo/`（GitHub Pages；公开仓库 `cl0ud-99/repo-anim-demo`）。
+- 页面包含三套 9 秒成片、互动版入口和主题互动链接；互动版与本地使用同一份 `src/`，Three.js 和字体已随站点 vendored。
+- 两个源码仓库是私有的，当前 GitHub 套餐不支持私有仓库 Pages，因此演示站单独放在公开仓库。该仓库只包含静态站点（含运行所需的 `src/` 与 vendored 依赖）、三套成片和海报，不包含源码仓库历史、检查点记录或 `push_checkpoint.py`。
+- 为支持子路径部署，`index.html` 的 import map 和 `src/fonts.js` 改为相对路径；本地预览与页面行为不变。
+
 ## 验证约束
 
 - 使用真实预览检查每套的第 4、5 张以及整体五卡画面，不能只用语法检查替代视觉验收。

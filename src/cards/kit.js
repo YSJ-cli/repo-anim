@@ -53,3 +53,9 @@ export const quad = (S, C, E, n = 30) => Array.from({ length: n + 1 }, (_, i) =>
   const t = i / n, u = 1 - t;
   return [u * u * S[0] + 2 * u * t * C[0] + t * t * E[0], u * u * S[1] + 2 * u * t * C[1] + t * t * E[1]];
 });
+
+// a straight bar of width wd from p to q (lamp arms, brush handles, stems)
+export function bar(g, [x0, y0], [x1, y1], wd, o) {
+  const L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * wd / 2, ny = (x1 - x0) / L * wd / 2;
+  g.shape([[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], o);
+}

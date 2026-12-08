@@ -1,6 +1,9 @@
 import { INK, rectPts, starPts, wavePts, arcPts } from '../g.js';
 import { ease, on, hop, squash, beat, jolt } from '../mo.js';
 import { FILL, face, pointer, typeRuns, icon } from './kit.js';
+import { mui, chakra, antd, daisyui } from './ui2.js';
+import { headlessui, mantine, heroicons } from './ui3.js';
+import { openprops, pandacss, unocss } from './ui4.js';
 
 // Theme "ui": front-end components and styling. Same drawing language as art1-5 (frame units, 1000 wide, y down).
 const cl = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -375,5 +378,7 @@ const PLAN = [
   ['UnoCSS', 'an instant, on-demand', 'atomic CSS engine', 'unocss/unocss'],
 ].map(([title, s1, s2, repo]) => ({ title, sub: [s1, s2], repo }));
 
-export const CARDS_UI = { tailwind, shadcn, lucide, radix, bootstrap };
-export const THEME_UI = { label: 'Front-end UI & styling', ids: ['tailwind', 'shadcn', 'lucide', 'radix', 'bootstrap', ...FILL.slice(2)], plan: PLAN };
+export const CARDS_UI = { tailwind, shadcn, lucide, radix, bootstrap, mui, chakra, antd, daisyui, headlessui, mantine, heroicons, openprops, pandacss, unocss };
+// Slot order is mixed on purpose: the Tailwind family (tailwind, headlessui, daisyui, heroicons) and the Chakra
+// family (pandacss, chakra) never sit next to each other, and figure cards alternate with panel cards.
+export const THEME_UI = { label: 'Front-end UI & styling', ids: ['tailwind', 'mui', 'lucide', 'pandacss', 'headlessui', 'antd', 'openprops', 'shadcn', 'daisyui', 'mantine', 'radix', 'heroicons', 'chakra', 'unocss', 'bootstrap'], plan: PLAN };

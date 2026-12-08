@@ -20,18 +20,18 @@
 | 1 | Tailwind CSS | style anything with / utility classes | tailwindlabs/tailwindcss | 已画：编辑器里逐个打出 class，按钮随之变色、变圆、加阴影，光标点击 |
 | 2 | shadcn/ui | copy-paste components / that you own | shadcn-ui/ui | 已画：剪贴板小人跳动 + "Copied!"，复选框依次打勾，开关来回拨，前条打出 `npx shadcn add button` |
 | 3 | Lucide | open icons drawn / in one clean stroke | lucide-icons/lucide | 已画：太阳图标一笔一笔画出来，心跳、星星摆、铃铛响、闪电跳，前条尺寸滑杆 |
-| 4 | Radix Primitives | unstyled, accessible / UI building blocks | radix-ui/primitives | 文案 |
-| 5 | Bootstrap | the classic kit for / responsive sites | twbs/bootstrap | 文案 |
-| 6 | Material UI | React components in / Material Design | mui/material-ui | 文案 |
-| 7 | Chakra UI | accessible React / components, themeable | chakra-ui/chakra-ui | 文案 |
-| 8 | Ant Design | an enterprise-grade / React UI library | ant-design/ant-design | 文案 |
-| 9 | daisyUI | ready-made component / classes for Tailwind | saadeghi/daisyui | 文案 |
-| 10 | Headless UI | fully unstyled, / accessible widgets | tailwindlabs/headlessui | 文案 |
-| 11 | Mantine | 100+ React components / and handy hooks | mantinedev/mantine | 文案 |
-| 12 | Heroicons | hand-crafted SVG / icons, MIT licensed | tailwindlabs/heroicons | 文案 |
-| 13 | Open Props | ready CSS variables / for design tokens | argyleink/open-props | 文案 |
-| 14 | Panda CSS | type-safe styles / with zero runtime | chakra-ui/panda | 文案 |
-| 15 | UnoCSS | an instant, on-demand / atomic CSS engine | unocss/unocss | 文案 |
+| 4 | Radix Primitives | unstyled, accessible / UI building blocks | radix-ui/primitives | 已画 |
+| 5 | Bootstrap | the classic kit for / responsive sites | twbs/bootstrap | 已画 |
+| 6 | Material UI | React components in / Material Design | mui/material-ui | 已画 |
+| 7 | Chakra UI | accessible React / components, themeable | chakra-ui/chakra-ui | 已画 |
+| 8 | Ant Design | an enterprise-grade / React UI library | ant-design/ant-design | 已画 |
+| 9 | daisyUI | ready-made component / classes for Tailwind | saadeghi/daisyui | 已画 |
+| 10 | Headless UI | fully unstyled, / accessible widgets | tailwindlabs/headlessui | 已画 |
+| 11 | Mantine | 100+ React components / and handy hooks | mantinedev/mantine | 已画 |
+| 12 | Heroicons | hand-crafted SVG / icons, MIT licensed | tailwindlabs/heroicons | 已画 |
+| 13 | Open Props | ready CSS variables / for design tokens | argyleink/open-props | 已画 |
+| 14 | Panda CSS | type-safe styles / with zero runtime | chakra-ui/panda | 已画 |
+| 15 | UnoCSS | an instant, on-demand / atomic CSS engine | unocss/unocss | 已画 |
 
 ## B. motion：网页动效与交互（Web motion & interaction）
 

@@ -6,6 +6,10 @@ import { tailwind, shadcn, lucide, radix, bootstrap } from './ui.js';
 import { mui, chakra, antd, daisyui } from './ui2.js';
 import { headlessui, mantine, heroicons } from './ui3.js';
 import { openprops, pandacss, unocss } from './ui4.js';
+import { penpot, tldraw, storybook, roughjs, p5js } from './design.js';
+import { d3, paperjs, konva } from './design2.js';
+import { pixijs, mermaid, grapesjs } from './design3.js';
+import { fabricjs, onlook, chromajs, svgo } from './design4.js';
 
 const SHALLOW = { name: 'shallow', range: [0.01, 0.03], front: 0.055 };
 const MID = { name: 'mid', range: [0.012, 0.05] };              // front strip keeps its own dz
@@ -14,6 +18,10 @@ const TIERS = [
   [SHALLOW, [lucide, heroicons, openprops, unocss]],
   [MID, [tailwind, shadcn, headlessui, daisyui, pandacss, antd]],
   [DEEP, [bootstrap, radix, chakra, mui, mantine]],
+  // design theme: flat drawings sit close, pointer-driven editors (a hand over a selected object) fan out deep
+  [SHALLOW, [roughjs, chromajs, paperjs]],
+  [MID, [penpot, tldraw, storybook, p5js, d3, pixijs, mermaid, svgo]],
+  [DEEP, [konva, fabricjs, grapesjs, onlook]],
 ];
 
 export const DEPTH_TIERS = new URLSearchParams(globalThis.location?.search || '').get('tiers') !== '0';

@@ -1,6 +1,9 @@
 import { INK, rectPts, ellPts, starPts, rotPts, wavePts } from '../g.js';
 import { ease, on, hop, squash, jolt } from '../mo.js';
 import { FILL, face, pointer, typeRuns, quad } from './kit.js';
+import { d3, paperjs, konva } from './design2.js';
+import { pixijs, mermaid, grapesjs } from './design3.js';
+import { fabricjs, onlook, chromajs, svgo } from './design4.js';
 
 // Theme "design": open-source design, whiteboard and graphics tools.
 const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
@@ -404,5 +407,7 @@ const PLAN = [
   ['SVGO', 'shrinks SVG files', 'without losing looks', 'svg/svgo'],
 ].map(([title, s1, s2, repo]) => ({ title, sub: [s1, s2], repo }));
 
-export const CARDS_DESIGN = { penpot, tldraw, storybook, roughjs, p5js };
-export const THEME_DESIGN = { label: 'Design & canvas tools', ids: ['penpot', 'tldraw', 'storybook', 'roughjs', 'p5js', ...FILL.slice(2)], plan: PLAN };
+export const CARDS_DESIGN = { penpot, tldraw, storybook, roughjs, p5js, d3, paperjs, konva, fabricjs, pixijs, mermaid, grapesjs, onlook, chromajs, svgo };
+// all 15 slots drawn, in the PLAN order: 1-5 here, 6-8 design2.js, 10-12 design3.js, 9 and 13-15 design4.js
+export const THEME_DESIGN = { label: 'Design & canvas tools', ids: ['penpot', 'tldraw', 'storybook', 'roughjs', 'p5js', 'd3', 'paperjs', 'konva',
+  'fabricjs', 'pixijs', 'mermaid', 'grapesjs', 'onlook', 'chromajs', 'svgo'], plan: PLAN };

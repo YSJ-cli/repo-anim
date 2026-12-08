@@ -60,17 +60,17 @@
 | 1 | Penpot | open-source design / for the whole team | penpot/penpot | 已画：钢笔工具画出贝塞尔形状（锚点和手柄可见），闭合后填色并被选中，两位协作者光标游走，前条工具栏 |
 | 2 | tldraw | an infinite canvas / whiteboard SDK | tldraw/tldraw | 已画：从 idea 画箭头到 launch（光标跟着笔尖），手绘红星，椭圆被选中，便利贴摇摆，前条工具栏 |
 | 3 | Storybook | build UI pieces / in isolation | storybookjs/storybook | 已画：侧栏依次切换 Secondary/Large/Small/Primary，画布上的按钮跟着变，书本小人跳动，前条测试计数到 12/12 |
-| 4 | Rough.js | graphics that look / drawn by hand | rough-stuff/rough | 文案 |
-| 5 | p5.js | creative coding / for everyone | processing/p5.js | 文案 |
-| 6 | D3 | bring data to life / with SVG and canvas | d3/d3 | 文案 |
-| 7 | Paper.js | vector graphics / scripting | paperjs/paper.js | 文案 |
-| 8 | Konva | 2D canvas shapes / you can drag around | konvajs/konva | 文案 |
-| 9 | Fabric.js | an object model / for HTML canvas | fabricjs/fabric.js | 文案 |
-| 10 | PixiJS | fast 2D graphics / with WebGL | pixijs/pixijs | 文案 |
-| 11 | Mermaid | diagrams written / as plain text | mermaid-js/mermaid | 文案 |
-| 12 | GrapesJS | drag-and-drop / web page builder | GrapesJS/grapesjs | 文案 |
-| 13 | Onlook | a visual editor / for React apps | onlook-dev/onlook | 文案 |
-| 14 | chroma.js | colour scales and / conversions | gka/chroma.js | 文案 |
-| 15 | SVGO | shrinks SVG files / without losing looks | svg/svgo | 文案 |
+| 4 | Rough.js | graphics that look / drawn by hand | rough-stuff/rough | 已画 |
+| 5 | p5.js | creative coding / for everyone | processing/p5.js | 已画 |
+| 6 | D3 | bring data to life / with SVG and canvas | d3/d3 | 已画 |
+| 7 | Paper.js | vector graphics / scripting | paperjs/paper.js | 已画 |
+| 8 | Konva | 2D canvas shapes / you can drag around | konvajs/konva | 已画 |
+| 9 | Fabric.js | an object model / for HTML canvas | fabricjs/fabric.js | 已画 |
+| 10 | PixiJS | fast 2D graphics / with WebGL | pixijs/pixijs | 已画 |
+| 11 | Mermaid | diagrams written / as plain text | mermaid-js/mermaid | 已画 |
+| 12 | GrapesJS | drag-and-drop / web page builder | GrapesJS/grapesjs | 已画 |
+| 13 | Onlook | a visual editor / for React apps | onlook-dev/onlook | 已画 |
+| 14 | chroma.js | colour scales and / conversions | gka/chroma.js | 已画 |
+| 15 | SVGO | shrinks SVG files / without losing looks | svg/svgo | 已画 |
 
 插画都是自己画的示意图（编辑器、按钮、图标、弹簧、画布等），没有照搬各项目的官方 logo。

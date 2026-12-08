@@ -10,6 +10,10 @@ import { penpot, tldraw, storybook, roughjs, p5js } from './design.js';
 import { d3, paperjs, konva } from './design2.js';
 import { pixijs, mermaid, grapesjs } from './design3.js';
 import { fabricjs, onlook, chromajs, svgo } from './design4.js';
+import { gsap, motion, animejs, reactspring, lenis } from './motion.js';
+import { autoanimate, rive, theatrejs } from './motion2.js';
+import { popmotion, swiper, vantajs } from './motion3.js';
+import { tsparticles, typedjs, barbajs, mojs } from './motion4.js';
 
 const SHALLOW = { name: 'shallow', range: [0.01, 0.03], front: 0.055 };
 const MID = { name: 'mid', range: [0.012, 0.05] };              // front strip keeps its own dz
@@ -22,6 +26,10 @@ const TIERS = [
   [SHALLOW, [roughjs, chromajs, paperjs]],
   [MID, [penpot, tldraw, storybook, p5js, d3, pixijs, mermaid, svgo]],
   [DEEP, [konva, fabricjs, grapesjs, onlook]],
+  // motion theme: flat diagrams sit close, pointer- and stage-driven cards fan out deep
+  [SHALLOW, [gsap, animejs, typedjs]],
+  [MID, [motion, reactspring, lenis, autoanimate, popmotion, vantajs, tsparticles, mojs]],
+  [DEEP, [rive, theatrejs, swiper, barbajs]],
 ];
 
 export const DEPTH_TIERS = new URLSearchParams(globalThis.location?.search || '').get('tiers') !== '0';

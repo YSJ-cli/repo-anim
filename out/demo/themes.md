@@ -40,18 +40,18 @@
 | 1 | GSAP | timelines that animate / anything on the web | greensock/GSAP | 已画：小球沿虚线路径缓动往返，缓动曲线上的点同步走，前条时间轴播放头 |
 | 2 | Motion | springs and gestures / for React and JS | motiondivision/motion | 已画：指针把弹簧上的方块往下拉再松手回弹，资料卡滑出后弹回，按钮呼吸，前条弹簧曲线 |
 | 3 | anime.js | one light API for / JS animation | juliangarnier/anime | 已画：a-n-i-m-e 五个字母依次弹跳，点阵从中心扩散一圈波纹，前条方块逐个转 90° |
-| 4 | React Spring | spring-physics / animation for React | pmndrs/react-spring | 文案 |
-| 5 | Lenis | smooth scrolling / that still feels native | darkroomengineering/lenis | 文案 |
-| 6 | AutoAnimate | one line of code adds / motion to your lists | formkit/auto-animate | 文案 |
-| 7 | Rive | interactive animation / with state machines | rive-app/rive-wasm | 文案 |
-| 8 | Theatre.js | a motion design / editor for the web | theatre-js/theatre | 文案 |
-| 9 | Popmotion | small functions for / tweens and physics | Popmotion/popmotion | 文案 |
-| 10 | Swiper | touch sliders that / swipe smoothly | nolimits4web/swiper | 文案 |
-| 11 | Vanta.js | animated 3D / website backgrounds | tengbao/vanta | 文案 |
-| 12 | tsParticles | confetti, particles / and fireworks | tsparticles/tsparticles | 文案 |
-| 13 | Typed.js | text that types / itself out | mattboldt/typed.js | 文案 |
-| 14 | Barba.js | smooth transitions / between pages | barbajs/barba | 文案 |
-| 15 | mo.js | bursts and shapes / for motion graphics | mojs/mojs | 文案 |
+| 4 | React Spring | spring-physics / animation for React | pmndrs/react-spring | 已画 |
+| 5 | Lenis | smooth scrolling / that still feels native | darkroomengineering/lenis | 已画 |
+| 6 | AutoAnimate | one line of code adds / motion to your lists | formkit/auto-animate | 已画 |
+| 7 | Rive | interactive animation / with state machines | rive-app/rive-wasm | 已画 |
+| 8 | Theatre.js | a motion design / editor for the web | theatre-js/theatre | 已画 |
+| 9 | Popmotion | small functions for / tweens and physics | Popmotion/popmotion | 已画 |
+| 10 | Swiper | touch sliders that / swipe smoothly | nolimits4web/swiper | 已画 |
+| 11 | Vanta.js | animated 3D / website backgrounds | tengbao/vanta | 已画 |
+| 12 | tsParticles | confetti, particles / and fireworks | tsparticles/tsparticles | 已画 |
+| 13 | Typed.js | text that types / itself out | mattboldt/typed.js | 已画 |
+| 14 | Barba.js | smooth transitions / between pages | barbajs/barba | 已画 |
+| 15 | mo.js | bursts and shapes / for motion graphics | mojs/mojs | 已画 |
 
 ## C. design：设计与画布工具（Design & canvas tools）
 

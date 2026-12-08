@@ -32,4 +32,5 @@ if (DEPTH_TIERS) for (const [tier, cards] of TIERS) for (const c of cards) {
   const parts = Object.values(c.parts || {}); if (!parts.length) continue;
   const zs = parts.map((p) => p.z ?? 0.018), lo = Math.min(...zs), hi = Math.max(...zs), [n, f] = tier.range;
   for (const p of parts) p.zd = hi - lo > 1e-6 ? n + (f - n) * ((p.z ?? 0.018) - lo) / (hi - lo) : (n + f) / 2;
+  for (const p of parts) if (p.zMax) p.zd = Math.min(p.zd, p.zMax);   // a part that must not drift over its neighbours in the side shots
 }

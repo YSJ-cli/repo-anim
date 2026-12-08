@@ -346,7 +346,9 @@ export const bootstrap = {
     feature: { z: 0.024, pivot: [500, 456], anim: 16, delay: 0.08, motion: (a) => ({ s: 1 + 0.035 * (jolt(a, 0.94, 22, 8) + jolt(a, 1.89, 22, 8)) }) },
     notes: { z: 0.028, pivot: [500, 574], anim: 16, delay: 0.16, motion: (a) => ({ y: -10 * jolt(a, 0.94, 20, 7), r: 0.024 * jolt(a, 1.89, 22, 8) }) },
     news: { z: 0.032, pivot: [500, 676], anim: 16, delay: 0.24, motion: (a) => ({ y: -12 * jolt(a, 1.89, 20, 7), r: -0.024 * jolt(a, 0.94, 22, 8) }) },
-    handles: { z: 0.038, pivot: [500, 463], anim: 16, motion: (a) => { const r = responsive(a); return { s: 1 + 0.018 * (Math.sin(Math.PI * r.tablet) + Math.sin(Math.PI * r.phone)) }; } },
+    // zMax: keep the resize handles just behind the feature layer (zd ~0.032), so in the side parade shots the feature card
+    // (with 'Paper stories' on it) always draws over a handle instead of the other way round
+    handles: { z: 0.038, zMax: 0.026, pivot: [500, 463], anim: 16, motion: (a) => { const r = responsive(a); return { s: 1 + 0.018 * (Math.sin(Math.PI * r.tablet) + Math.sin(Math.PI * r.phone)) }; } },
   },
   front: { w: 0.64, h: 0.085, dz: 0.07, anim: 16,
     draw(g, w, h, a = 0) {

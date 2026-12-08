@@ -95,7 +95,9 @@ export function update(t) {
       if (wv.sink > 0) { if (wv.rise < 0) e0 = Math.min(e0, 1 - wv.sink); else { e0 = Math.min(1, Math.max(0, (wv.rise - 0.6 * p.delay) / 0.3)); kick = 0.045 * Math.sin(Math.PI * e0); } }
       const e = back(e0), bump = 1 + 0.1 * Math.sin(Math.PI * e0);
       // floor keeps a part's own thickness copies in front of the card face while it lies close
-      const pz = Math.max(0.0055, (p.pd.zd ?? (p.pd.z ?? 0.018) * DEPTH) * (0.35 + 0.65 * e)) + (m.z || 0) + kick;
+      let pz = Math.max(0.0055, (p.pd.zd ?? (p.pd.z ?? 0.018) * DEPTH) * (0.35 + 0.65 * e)) + (m.z || 0) + kick;
+      // zMax also caps the wave kick: a late part springing back out must not fly in front of the layer it sits behind
+      if (p.pd.zMax) pz = Math.min(pz, p.pd.zMax + (m.z || 0));
       p.grp.position.set(p.px + (m.x || 0) * p.kk, p.py - (m.y || 0) * p.kk, pz);
       p.grp.rotation.z = -(m.r || 0);
       const s = (m.s ?? 1) * bump; p.grp.scale.set(s * (m.sx ?? 1), s * (m.sy ?? 1), 1);

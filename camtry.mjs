@@ -14,7 +14,7 @@ const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Googl
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 await page.setViewport({ width: W, height: H });
-await page.goto(`http://127.0.0.1:${process.env.PORT || 5181}/index.html?capture&w=${W}&h=${H}${process.env.QS || ''}`);
+await page.goto(`http://127.0.0.1:${process.env.PORT || 5181}/play.html?capture&w=${W}&h=${H}${process.env.QS || ''}`);
 await page.waitForFunction('window.READY === true', { timeout: 120000 });
 fs.mkdirSync('snaps', { recursive: true });
 const rf = `snaps/ct_o.png`;

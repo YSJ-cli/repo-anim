@@ -9,7 +9,7 @@ Three.js paper-card animation with hand-drawn artwork, content-driven sticker mo
 - Three alternate card themes: `ui`, `motion`, `design`. Each has **all 15 cards illustrated** (silhouette cards, per-card layer depth in `src/cards/depth.js`) and renders as a complete 35-second film.
 - Three alternate environments: `night`, `studio`, `cafe`. The default is `shoji`.
 - Review videos, contact sheets and the complete copy plans are in [`out/demo/`](../out/demo/).
-- Online demo: [cl0ud-99.github.io/repo-anim-demo](https://cl0ud-99.github.io/repo-anim-demo/) — the three complete 15-card theme films on one page, switched in place with the UI / Motion / Design buttons. Both repositories are public: the demo site at Cl0ud-99/repo-anim-demo and this source repository.
+- Online demo: [ysj-cli.github.io/repo-anim](https://ysj-cli.github.io/repo-anim/) and [cl0ud-99.github.io/repo-anim-demo](https://cl0ud-99.github.io/repo-anim-demo/) — the three complete 15-card theme films on one page, switched in place with the UI / Motion / Design buttons. Two independent public repositories carry the same site, source and README, and each deploys its own GitHub Pages copy: this one and Cl0ud-99/repo-anim-demo.
 - Parallel export: `$env:QS='&theme=design'; node renderpar.mjs out/video_design.mp4 1440 1800 4` renders in N headless Chrome instances and joins the segments losslessly.
 - No theme or environment has been selected by the user yet. This checkpoint does not imply approval.
 
@@ -34,11 +34,11 @@ npm ci
 node server.mjs
 ```
 
-Open `http://127.0.0.1:5178/` in a browser. The animation starts with a play/pause button and a time scrubber.
+Open `http://127.0.0.1:5178/` for the theme page (the three finished films), or `http://127.0.0.1:5178/play.html` for the live animation, which starts with a play/pause button and a time scrubber. Both pages load three.js and the fonts from `vendor/` (copied from `node_modules`), so the site also runs on any static host without `npm ci`; `npm ci` is only needed for the capture and render scripts.
 
 ## Swap cards and rooms
 
-Append URL parameters in the browser:
+Append URL parameters to `play.html`:
 
 - `?theme=ui`, `?theme=motion`, or `?theme=design`: use a demo theme.
 - `?room=night`, `?room=studio`, or `?room=cafe`: change the environment.

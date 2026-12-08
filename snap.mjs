@@ -14,7 +14,7 @@ const page = await browser.newPage();
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.type(), m.text()); });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 await page.setViewport({ width: W, height: H });
-await page.goto(`http://127.0.0.1:${process.env.PORT || 5180}/index.html?capture&w=${W}&h=${H}${process.env.QS || ''}`);
+await page.goto(`http://127.0.0.1:${process.env.PORT || 5180}/play.html?capture&w=${W}&h=${H}${process.env.QS || ''}`);
 await page.waitForFunction('window.READY === true', { timeout: 120000 });
 fs.mkdirSync('snaps', { recursive: true });
 const files = [];

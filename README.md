@@ -6,10 +6,11 @@ Three.js paper-card animation with hand-drawn artwork, content-driven sticker mo
 
 - Original 15-card animation: approximately 35 seconds at 60 fps.
 - Paper bending, layered stickers, camera moves, depth of field, the 28–29 second folding wave and motion blur are implemented.
-- Three alternate card themes: `ui`, `motion`, `design`. Each has **five illustrated demo cards** and a 15-entry copy plan. Slots 5–14 currently retain the original cards; these are not complete alternate 15-card films.
+- Three alternate card themes: `ui`, `motion`, `design`. Each has **all 15 cards illustrated** (silhouette cards, per-card layer depth in `src/cards/depth.js`) and renders as a complete 35-second film.
 - Three alternate environments: `night`, `studio`, `cafe`. The default is `shoji`.
 - Review videos, contact sheets and the complete copy plans are in [`out/demo/`](out/demo/).
-- Online demo: [cl0ud-99.github.io/repo-anim-demo](https://cl0ud-99.github.io/repo-anim-demo/) — three five-card films plus the interactive build. The demo repository is public; the source repositories stay private.
+- Online demo: [cl0ud-99.github.io/repo-anim-demo](https://cl0ud-99.github.io/repo-anim-demo/) — the three complete 15-card theme films on one page, switched in place with the UI / Motion / Design buttons. The demo repository is public; the source repositories stay private.
+- Parallel export: `$env:QS='&theme=design'; node renderpar.mjs out/video_design.mp4 1440 1800 4` renders in N headless Chrome instances and joins the segments losslessly.
 - No theme or environment has been selected by the user yet. This checkpoint does not imply approval.
 
 See [`CHECKPOINT.md`](CHECKPOINT.md) for the committed baseline. The latest original-card polish and broad-stroke correction are recorded in [`CHECKPOINT-2026-12-03-polish.md`](CHECKPOINT-2026-12-03-polish.md); the three five-card theme demo films and their checks are recorded in [`CHECKPOINT-2026-12-03-themes.md`](CHECKPOINT-2026-12-03-themes.md).
